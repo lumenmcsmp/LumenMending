@@ -3,15 +3,15 @@
   "id": "lumenmending",
   "version": "${version}",
   "name": "LumenMending",
-  "description": "Repair mending items by sneak + right-click, draining XP. Fork: faster repair with fewer clicks, configurable via Mod Menu.\n\nReport issues to: https://github.com/lumenmcsmp/BetterThanMending/issues",
+  "description": "Repair mending items by sneak + right-click, draining XP. Fork: faster repair with fewer clicks, configurable via Mod Menu.\n\nReport issues to: https://github.com/lumenmcsmp/LumenMending/issues",
   "authors": [
     "Legobmw99",
     "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/lumenmcsmp/BetterThanMending",
-    "sources": "https://github.com/lumenmcsmp/BetterThanMending",
-    "issues": "https://github.com/lumenmcsmp/BetterThanMending/issues"
+    "homepage": "https://github.com/lumenmcsmp/LumenMending",
+    "sources": "https://github.com/lumenmcsmp/LumenMending",
+    "issues": "https://github.com/lumenmcsmp/LumenMending/issues"
   },
   "icon": "logo.png",
   "license": "GPL-3.0-only",
