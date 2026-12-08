@@ -12,7 +12,7 @@ public class Common {
     public static final String MODID = "lumenmending";
 
     public static boolean willMend(Player player, ItemStack stack) {
-        MendingConfig cfg = MendingConfig.INSTANCE;
+        MendingConfig cfg = MendingConfig.get();
         return (!cfg.requireSneak || player.isShiftKeyDown()) && stack.isDamaged()
                && EnchantmentHelper.has(stack, EnchantmentEffectComponents.REPAIR_WITH_XP)
                && Utilities.getPlayerXP(player) - cfg.minXpLeft > 0;
@@ -26,7 +26,7 @@ public class Common {
     private static final HoldRamp RAMP = new HoldRamp();
 
     public static void doMend(ServerPlayer player, ItemStack stack, float ratio) {
-        MendingConfig cfg = MendingConfig.INSTANCE;
+        MendingConfig cfg = MendingConfig.get();
         int available = Utilities.getPlayerXP(player) - cfg.minXpLeft;
         int perClick = cfg.holdRamp
                 ? HoldRamp.allowed(cfg.xpPerClick, cfg.holdMaxXp, RAMP.next(player.getUUID(), player.level().getGameTime()))
@@ -42,6 +42,8 @@ public class Common {
         int couldRepair = EnchantmentHelper.modifyDurabilityToRepairFromXp(player.level(), stack, (int) (xp * ratio));
         int toRepair = Math.min(couldRepair, stack.getDamageValue());
         stack.setDamageValue(stack.getDamageValue() - toRepair);
-        Utilities.addPlayerXP(player, -xp);
+        Utilities.spendPlayerXP(player, xp);
+        // The server only resends XP when totalExperience differs from the last one sent; /xp add levels leaves it at 0.
+        player.setExperienceLevels(player.experienceLevel);
     }
 }

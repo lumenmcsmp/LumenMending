@@ -12,7 +12,7 @@ public final class MendingConfigScreen {
     }
 
     public static Screen create(Screen parent) {
-        MendingConfig cfg = MendingConfig.INSTANCE;
+        MendingConfig cfg = MendingConfig.get();
         return ConfigBuilder.create(Component.translatable("lumenmending.config.title"))
                 .onSave(cfg::save)
                 .slider(Component.translatable("lumenmending.config.xp_per_click"),

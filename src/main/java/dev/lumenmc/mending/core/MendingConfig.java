@@ -10,8 +10,16 @@ import java.nio.file.Path;
 /** Plain Gson config at config/lumenmending.json. Read by the server (and client for the swing prediction). */
 public class MendingConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("lumenmending.json");
-    public static final MendingConfig INSTANCE = load();
+
+    /** Lazy, so the loading logic can be tested without a running Fabric loader. */
+    private static final class Holder {
+        static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("lumenmending.json");
+        static final MendingConfig INSTANCE = load(PATH);
+    }
+
+    public static MendingConfig get() {
+        return Holder.INSTANCE;
+    }
 
     /** Max XP points spent per right-click. Original mod: 2 (20 on the "fast track"). */
     public int xpPerClick = 40;
@@ -32,29 +40,38 @@ public class MendingConfig {
         holdMaxXp = Math.max(xpPerClick, Math.min(holdMaxXp, 10000));
     }
 
-    private static MendingConfig load() {
+    /** Reads (and completes) the file. A file that cannot be read or parsed is left exactly as the user wrote it. */
+    static MendingConfig load(Path path) {
         MendingConfig c = null;
+        boolean broken = false;
         try {
-            ConfigMigration.migrate(PATH.getParent(), "betterthanmending.json", "lumenmending.json");
-            if (Files.exists(PATH)) {
-                c = GSON.fromJson(Files.readString(PATH), MendingConfig.class);
+            ConfigMigration.migrate(path.getParent(), "betterthanmending.json", path.getFileName().toString());
+            if (Files.exists(path)) {
+                c = GSON.fromJson(Files.readString(path), MendingConfig.class);
             }
         } catch (Exception e) {
-            System.err.println("[LumenMending] bad config, using defaults: " + e);
+            broken = true;
+            System.err.println("[LumenMending] bad config, using defaults (file left untouched): " + e);
         }
         if (c == null) {
             c = new MendingConfig();
         }
         c.clamp();
-        c.save();
+        if (!broken) {
+            c.save(path);
+        }
         return c;
     }
 
     public void save() {
+        save(Holder.PATH);
+    }
+
+    private void save(Path path) {
         clamp();
         try {
-            Files.createDirectories(PATH.getParent());
-            Files.writeString(PATH, GSON.toJson(this));
+            Files.createDirectories(path.getParent());
+            Files.writeString(path, GSON.toJson(this));
         } catch (Exception e) {
             System.err.println("[LumenMending] could not save config: " + e);
         }

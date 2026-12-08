@@ -1,5 +1,6 @@
 package dev.lumenmc.mending.core.util;
 
+import dev.lumenmc.mending.core.XpMath;
 import net.minecraft.world.entity.player.Player;
 
 public class Utilities {
@@ -36,39 +37,13 @@ SOFTWARE.
      */
 
     public static int getPlayerXP(Player player) {
-        return (int) (getExperienceForLevel(player.experienceLevel) + (player.experienceProgress * player.getXpNeededForNextLevel()));
+        return XpMath.total(player.experienceLevel, player.experienceProgress);
     }
 
-    public static void addPlayerXP(Player player, int amount) {
-
-        int experience = getPlayerXP(player) + amount;
-        if (experience < 0) {
-            return;
-        }
-        player.totalExperience = experience;
-        player.experienceLevel = getLevelForExperience(experience);
-        int expForLevel = getExperienceForLevel(player.experienceLevel);
-        player.experienceProgress = (experience - expForLevel) / (float) player.getXpNeededForNextLevel();
-    }
-
-    public static int getLevelForExperience(int experience) {
-        int i = 0;
-        while (getExperienceForLevel(i) <= experience) {
-            i++;
-        }
-        return i - 1;
-    }
-
-    public static int getExperienceForLevel(int level) {
-        if (level == 0) {
-            return 0;
-        }
-        if (level > 0 && level < 16) {
-            return (int) (Math.pow(level, 2) + 6 * level);
-        } else if (level > 15 && level < 32) {
-            return (int) (2.5 * Math.pow(level, 2) - 40.5 * level + 360);
-        } else {
-            return (int) (4.5 * Math.pow(level, 2) - 162.5 * level + 2220);
-        }
+    public static void spendPlayerXP(Player player, int amount) {
+        XpMath.Xp left = XpMath.spend(player.experienceLevel, player.experienceProgress, amount);
+        player.experienceLevel = left.level();
+        player.experienceProgress = left.progress();
+        player.totalExperience = getPlayerXP(player);
     }
 }

@@ -1,4 +1,4 @@
-LumenMending 3.3.0
+LumenMending 3.3.1
 =========
 
 ![LumenMending](docs/thumbnail.png)
@@ -9,6 +9,11 @@ LumenMending 3.3.0
 A simple mod to improve Mending: sneak + right-click an item with Mending to repair it, draining your XP.
 
 **Recommends [LumenUI](https://github.com/lumenmcsmp/LumenUI)** (shared GUI library) on the client for the settings screen. Not needed on a server. To build from source, put `lumenui-<version>+26.3.jar` (built from the LumenUI repo) in `libs/`.
+
+## 3.3.1: fixes
+- A repair no longer eats an extra XP point on some bar values, and very high levels (thousands) are no longer cut down.
+- The XP bar now always updates on the client, also for XP given with `/xp add ... levels`.
+- A `lumenmending.json` with a typo is left as you wrote it (defaults are used) instead of being overwritten.
 
 ## 3.3.0: renamed from BetterThanMending
 - Now **LumenMending** (mod id `lumenmending`, package `dev.lumenmc.mending`, jar `lumenmending-<ver>+26.3.jar`). Replaces BetterThanMending: remove the old jar.
