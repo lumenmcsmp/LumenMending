@@ -18,6 +18,11 @@ public final class BtmConfigScreen {
                 .slider(Component.translatable("betterthanmending.config.xp_per_click"),
                         SliderMapping.linear(1, 200, 1), () -> cfg.xpPerClick, v -> cfg.xpPerClick = (int) v, 40,
                         v -> Component.literal(Integer.toString((int) v)))
+                .toggle(Component.translatable("betterthanmending.config.hold_ramp"), () -> cfg.holdRamp,
+                        v -> cfg.holdRamp = v, true)
+                .slider(Component.translatable("betterthanmending.config.hold_max_xp"),
+                        SliderMapping.linear(40, 2000, 10), () -> cfg.holdMaxXp, v -> cfg.holdMaxXp = (int) v, 1000,
+                        v -> Component.literal(Integer.toString((int) v)))
                 .slider(Component.translatable("betterthanmending.config.min_xp_left"),
                         SliderMapping.linear(0, 500, 1), () -> cfg.minXpLeft, v -> cfg.minXpLeft = (int) v, 0,
                         v -> Component.literal(Integer.toString((int) v)))

@@ -3,5 +3,7 @@
   "betterthanmending.config.xp_per_click": "XP por clic",
   "betterthanmending.config.min_xp_left": "Dejar al menos XP",
   "betterthanmending.config.cap_to_needed": "Gastar solo el XP necesario",
-  "betterthanmending.config.require_sneak": "Requiere agacharse"
+  "betterthanmending.config.require_sneak": "Requiere agacharse",
+  "betterthanmending.config.hold_ramp": "Más rápido al mantener",
+  "betterthanmending.config.hold_max_xp": "XP máx. por clic al mantener"
 }

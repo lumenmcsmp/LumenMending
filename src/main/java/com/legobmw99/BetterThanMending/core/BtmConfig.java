@@ -17,6 +17,10 @@ public class BtmConfig {
     public int xpPerClick = 40;
     /** Spend only as much XP as the item still needs, so one click can finish the repair. */
     public boolean capToNeeded = true;
+    /** Holding right-click doubles the XP per click on every repeat, up to {@link #holdMaxXp}. */
+    public boolean holdRamp = true;
+    /** The most XP one click may spend while the button is held. */
+    public int holdMaxXp = 1000;
     /** Stop to leave the player at least this many XP points. */
     public int minXpLeft = 0;
     /** Require sneaking (original behaviour). */
@@ -25,6 +29,7 @@ public class BtmConfig {
     public void clamp() {
         xpPerClick = Math.max(1, Math.min(xpPerClick, 1000));
         minXpLeft = Math.max(0, Math.min(minXpLeft, 10000));
+        holdMaxXp = Math.max(xpPerClick, Math.min(holdMaxXp, 10000));
     }
 
     private static BtmConfig load() {

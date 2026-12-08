@@ -12,6 +12,7 @@ A simple mod to improve Mending: sneak + right-click an item with Mending to rep
 
 ## Fork changes (3.0.0, Fabric 26.3 only)
 - Repairs up to **40 XP per click** (was 2, or 20 on the fast track) and, by default, spends only what the item needs, so one click can finish the job. Holding right-click keeps repeating.
+- **Hold to finish (3.2.0):** while the button is held, each repeat doubles the XP of that click (40, 80, 160, ... up to `holdMaxXp`, 1000 by default), so a held right-click finishes a big repair in about half a second. Release for a pause and it starts again from the base amount. Options `holdRamp` and `holdMaxXp`.
 - Config screen in **Mod Menu** (also `config/betterthanmending.json`): XP per click, keep-minimum XP, only-spend-needed, require-sneak.
 - Config is read by whoever runs the logic: on a dedicated server edit the server's file.
 - Forge/NeoForge modules removed in this fork.

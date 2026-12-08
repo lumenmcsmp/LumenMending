@@ -23,10 +23,15 @@ public class Common {
         return EnchantmentHelper.modifyDurabilityToRepairFromXp(player.level(), stack, 1000) / 1000f;
     }
 
+    private static final HoldRamp RAMP = new HoldRamp();
+
     public static void doMend(ServerPlayer player, ItemStack stack, float ratio) {
         BtmConfig cfg = BtmConfig.INSTANCE;
         int available = Utilities.getPlayerXP(player) - cfg.minXpLeft;
-        int xp = Math.min(cfg.xpPerClick, available);
+        int perClick = cfg.holdRamp
+                ? HoldRamp.allowed(cfg.xpPerClick, cfg.holdMaxXp, RAMP.next(player.getUUID(), player.level().getGameTime()))
+                : cfg.xpPerClick;
+        int xp = Math.min(perClick, available);
         float perXp = durabilityPerXp(player, stack) * ratio;
         if (cfg.capToNeeded && perXp > 0) {
             xp = Math.min(xp, (int) Math.ceil(stack.getDamageValue() / perXp));
