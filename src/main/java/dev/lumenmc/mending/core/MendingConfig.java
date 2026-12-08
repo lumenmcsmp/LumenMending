@@ -1,4 +1,4 @@
-package com.legobmw99.BetterThanMending.core;
+package dev.lumenmc.mending.core;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,11 +7,11 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Plain Gson config at config/betterthanmending.json. Read by the server (and client for the swing prediction). */
-public class BtmConfig {
+/** Plain Gson config at config/lumenmending.json. Read by the server (and client for the swing prediction). */
+public class MendingConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("betterthanmending.json");
-    public static final BtmConfig INSTANCE = load();
+    private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("lumenmending.json");
+    public static final MendingConfig INSTANCE = load();
 
     /** Max XP points spent per right-click. Original mod: 2 (20 on the "fast track"). */
     public int xpPerClick = 40;
@@ -32,17 +32,18 @@ public class BtmConfig {
         holdMaxXp = Math.max(xpPerClick, Math.min(holdMaxXp, 10000));
     }
 
-    private static BtmConfig load() {
-        BtmConfig c = null;
+    private static MendingConfig load() {
+        MendingConfig c = null;
         try {
+            ConfigMigration.migrate(PATH.getParent(), "betterthanmending.json", "lumenmending.json");
             if (Files.exists(PATH)) {
-                c = GSON.fromJson(Files.readString(PATH), BtmConfig.class);
+                c = GSON.fromJson(Files.readString(PATH), MendingConfig.class);
             }
         } catch (Exception e) {
-            System.err.println("[BetterThanMending] bad config, using defaults: " + e);
+            System.err.println("[LumenMending] bad config, using defaults: " + e);
         }
         if (c == null) {
-            c = new BtmConfig();
+            c = new MendingConfig();
         }
         c.clamp();
         c.save();
@@ -55,7 +56,7 @@ public class BtmConfig {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(this));
         } catch (Exception e) {
-            System.err.println("[BetterThanMending] could not save config: " + e);
+            System.err.println("[LumenMending] could not save config: " + e);
         }
     }
 }

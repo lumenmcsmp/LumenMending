@@ -1,7 +1,7 @@
 {
   "anvil_cost": 4,
   "description": {
-    "translate": "enchantment.btm.instamend"
+    "translate": "enchantment.lumenmending.instamend"
   },
   "effects": {
     "minecraft:repair_with_xp": [

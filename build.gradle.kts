@@ -2,9 +2,9 @@ plugins {
     id("net.fabricmc.fabric-loom") version "1.14-SNAPSHOT"
 }
 
-group = "com.legobmw99.BetterThanMending"
+group = "dev.lumenmc.mending"
 version = "${property("mod.version")}+${property("deps.minecraft")}"
-base.archivesName = "BetterThanMending"
+base.archivesName = "lumenmending"
 
 repositories {
     mavenCentral()
@@ -18,9 +18,9 @@ dependencies {
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     compileOnly("com.terraformersmc:modmenu:${property("deps.modmenu")}")
-    // LeivurUI: shared GUI library. Release jar in libs/ (see README); players install it as a mod.
-    compileOnly(files("libs/leivurui-${property("deps.leivurui")}+${property("deps.minecraft")}.jar"))
-    runtimeOnly(files("libs/leivurui-${property("deps.leivurui")}+${property("deps.minecraft")}.jar"))
+    // LumenUI: shared GUI library. Release jar in libs/ (see README); players install it as a mod.
+    compileOnly(files("libs/lumenui-${property("deps.lumenui")}+${property("deps.minecraft")}.jar"))
+    runtimeOnly(files("libs/lumenui-${property("deps.lumenui")}+${property("deps.minecraft")}.jar"))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

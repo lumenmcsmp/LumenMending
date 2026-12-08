@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "BetterThanMending"
+rootProject.name = "LumenMending"

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "betterthanmending",
+  "id": "lumenmending",
   "version": "${version}",
-  "name": "BetterThanMending",
+  "name": "LumenMending",
   "description": "Repair mending items by sneak + right-click, draining XP. Fork: faster repair with fewer clicks, configurable via Mod Menu.\n\nReport issues to: https://github.com/lumenmcsmp/BetterThanMending/issues",
   "authors": [
     "Legobmw99",
@@ -18,10 +18,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.legobmw99.BetterThanMending.BetterThanMending"
+      "dev.lumenmc.mending.LumenMending"
     ],
     "modmenu": [
-      "com.legobmw99.BetterThanMending.client.ModMenuIntegration"
+      "dev.lumenmc.mending.client.ModMenuIntegration"
     ]
   },
   "depends": {
@@ -31,7 +31,7 @@
     "fabric-api": "*"
   },
   "recommends": {
-    "leivurui": ">=0.1.8"
+    "lumenui": ">=0.3.0"
   },
   "suggests": {
     "modmenu": "*"

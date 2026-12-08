@@ -1,6 +1,6 @@
-package com.legobmw99.BetterThanMending;
+package dev.lumenmc.mending;
 
-import com.legobmw99.BetterThanMending.core.Common;
+import dev.lumenmc.mending.core.Common;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.resources.Identifier;
@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 
-public class BetterThanMending implements ModInitializer {
+public class LumenMending implements ModInitializer {
 
     @Override
     public void onInitialize() {

@@ -1,6 +1,6 @@
-package com.legobmw99.BetterThanMending.core;
+package dev.lumenmc.mending.core;
 
-import com.legobmw99.BetterThanMending.core.util.Utilities;
+import dev.lumenmc.mending.core.util.Utilities;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -9,10 +9,10 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 
 public class Common {
-    public static final String MODID = "betterthanmending";
+    public static final String MODID = "lumenmending";
 
     public static boolean willMend(Player player, ItemStack stack) {
-        BtmConfig cfg = BtmConfig.INSTANCE;
+        MendingConfig cfg = MendingConfig.INSTANCE;
         return (!cfg.requireSneak || player.isShiftKeyDown()) && stack.isDamaged()
                && EnchantmentHelper.has(stack, EnchantmentEffectComponents.REPAIR_WITH_XP)
                && Utilities.getPlayerXP(player) - cfg.minXpLeft > 0;
@@ -26,7 +26,7 @@ public class Common {
     private static final HoldRamp RAMP = new HoldRamp();
 
     public static void doMend(ServerPlayer player, ItemStack stack, float ratio) {
-        BtmConfig cfg = BtmConfig.INSTANCE;
+        MendingConfig cfg = MendingConfig.INSTANCE;
         int available = Utilities.getPlayerXP(player) - cfg.minXpLeft;
         int perClick = cfg.holdRamp
                 ? HoldRamp.allowed(cfg.xpPerClick, cfg.holdMaxXp, RAMP.next(player.getUUID(), player.level().getGameTime()))

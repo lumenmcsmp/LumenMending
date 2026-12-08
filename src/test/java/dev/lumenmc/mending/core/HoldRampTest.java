@@ -1,4 +1,4 @@
-package com.legobmw99.BetterThanMending.core;
+package dev.lumenmc.mending.core;
 
 import org.junit.jupiter.api.Test;
 

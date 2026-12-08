@@ -1,0 +1,9 @@
+{
+  "lumenmending.config.title": "LumenMending",
+  "lumenmending.config.xp_per_click": "XP per click",
+  "lumenmending.config.min_xp_left": "Keep at least XP",
+  "lumenmending.config.cap_to_needed": "Only spend XP needed",
+  "lumenmending.config.require_sneak": "Require sneaking",
+  "lumenmending.config.hold_ramp": "Faster while holding",
+  "lumenmending.config.hold_max_xp": "Max XP per click when held"
+}
